@@ -1,0 +1,10 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" Title="COS Studio  /  模型设置" Width="530" SizeToContent="Height" ResizeMode="NoResize" WindowStartupLocation="CenterOwner" FontFamily="Microsoft YaHei UI" FontSize="14" Background="#FAFAFF" Foreground="#27263F">
+<Window.Resources><Style TargetType="TextBox"><Setter Property="Padding" Value="9,8"/><Setter Property="Margin" Value="0,6,0,12"/></Style></Window.Resources>
+<StackPanel Margin="28,22"><TextBlock Text="模型与连接" FontSize="22" FontWeight="Bold"/><ComboBox Name="Kind" Margin="0,14" Padding="8"><ComboBoxItem>选择协议</ComboBoxItem><ComboBoxItem>OpenAI 兼容  /  Chat Completions</ComboBoxItem><ComboBoxItem>OpenAI  /  Responses</ComboBoxItem><ComboBoxItem>Anthropic  /  Messages</ComboBoxItem></ComboBox>
+<StackPanel Name="Fields"><TextBlock Text="服务地址  ·  含版本路径，例如 https://api.openai.com/v1"/><TextBox Name="Url"/>
+<TextBlock Text="模型 ID  ·  由服务商提供"/><TextBox Name="Model"/>
+<TextBlock Text="API Key  ·  无需认证的服务可留空"/><PasswordBox Name="Key" Padding="9,8" Margin="0,6,0,12"/>
+<CheckBox Name="Save" Content="使用 Windows 当前用户加密保存密钥" Margin="0,0,0,10"/>
+<TextBlock TextWrapping="Wrap" Foreground="#716E89" Text="切换服务地址会清空密钥。远程服务须使用 HTTPS，本机回环地址可用 HTTP。自动合成仅接受经过校验的场景参数。"/></StackPanel>
+<TextBlock Name="Info" TextWrapping="Wrap" Foreground="#6453C6" Margin="0,12"/>
+<StackPanel Orientation="Horizontal" HorizontalAlignment="Right"><Button Name="Cancel" Content="取消" Padding="18,8" IsCancel="True"/><Button Name="Apply" Content="应用设置" Background="#654BE0" Foreground="White" Padding="22,8" Margin="10,0,0,0"/></StackPanel></StackPanel></Window>
