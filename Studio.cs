@@ -62,7 +62,8 @@ partial class Studio{
  InitApi(test);Home(false);}
  [STAThread]static void Main(string[] args){
  Directory.SetCurrentDirectory(AppDomain.CurrentDomain.BaseDirectory);
- try{var app=new Application();var f=new Studio(args.Contains("--test"));
+ try{if(args.Contains("--test-video-review")){VideoGateSelfTest();return;}
+ var app=new Application();var f=new Studio(args.Contains("--test"));
  if(args.Contains("--test"))f.w.ContentRendered+=async(s,e)=>{
  var bmp=new RenderTargetBitmap((int)((UIElement)f.w.Content).RenderSize.Width,(int)((UIElement)f.w.Content).RenderSize.Height,96,96,PixelFormats.Pbgra32);bmp.Render((Visual)f.w.Content);
  var enc=new PngBitmapEncoder();enc.Frames.Add(BitmapFrame.Create(bmp));using(var stream=File.Create("Preview.png"))enc.Save(stream);

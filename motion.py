@@ -32,9 +32,10 @@ def setup(p):
   s.frame_set(k+1);s.render.filepath=str(base/('test%d.png'%j));bpy.ops.render.render(write_still=True)
  (base/'digest.txt').write_text(digest())
 if __name__=='__main__':
- gpu(s)
  approval=json.loads((base/'approval.json').read_text(encoding='utf-8-sig'))
- if approval['digest']!=digest() or approval['aligned'] is not True:raise RuntimeError('Preview approval missing/stale')
+ if approval.get('digest')!=digest() or approval.get('aligned') is not True or approval.get('humanReviewed') is not True:
+  raise RuntimeError('Human preview approval missing or stale')
+ gpu(s)
  out=base/'frames';out.mkdir()
  for frame in range(s.frame_start,s.frame_end+1):
   s.frame_set(frame);s.render.filepath=str(out/('%06d.png'%frame));bpy.ops.render.render(write_still=True)

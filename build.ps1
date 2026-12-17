@@ -16,6 +16,9 @@ $g.Dispose()
 $b.Dispose()
 & C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe /nologo /lib:C:\Windows\Microsoft.NET\Framework64\v4.0.30319\WPF /r:PresentationCore.dll,PresentationFramework.dll,WindowsBase.dll,System.Xaml.dll,System.IO.Compression.dll,System.IO.Compression.FileSystem.dll,System.Net.Http.dll,System.Security.dll,System.Web.Extensions.dll /codepage:65001 /target:winexe /win32icon:Studio.ico /out:COSStudio.exe Studio.cs Api.cs Tools.cs Flow.cs Review.cs Video.cs Lounge.cs
 if($LASTEXITCODE){throw 'Build failed'}
+$gate=Start-Process .\COSStudio.exe -ArgumentList '--test-video-review' -WindowStyle Hidden -Wait -PassThru
+if($gate.ExitCode){throw 'Video review regression test failed'}
+'Video review self-test passed'
 $p=Start-Process .\COSStudio.exe -ArgumentList '--test' -WindowStyle Hidden -Wait -PassThru
 if($p.ExitCode){throw 'Self-test failed'}
 'GUI self-test passed'

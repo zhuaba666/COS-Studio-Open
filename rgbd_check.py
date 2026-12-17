@@ -20,7 +20,7 @@ if len(sys.argv)>2 and sys.argv[2]=='--approve':
  if not all(r['ssim']>=.77 and r['match']>.4 and r['median']<3 and r['p90']<10 and r['mae']<12 and abs(r['luma'][0]-r['luma'][1])<3 for r in records):
   raise ValueError('Pilot metrics failed')
  if (base/'approval.json').exists():raise FileExistsError('Review already recorded')
- (base/'approval.json').write_text(json.dumps(dict(aligned=True,digest=(base/'digest.txt').read_text().strip(),metrics=records,review='Visual comparison confirmed by operator')))
+ (base/'approval.json').write_text(json.dumps(dict(aligned=True,humanReviewed=True,digest=(base/'digest.txt').read_text().strip(),metrics=records,review='Visual comparison confirmed by operator')))
  sys.exit(0)
 (base/'metrics.json').write_text(json.dumps(records,indent=2))
 cv.imencode('.jpg',np.vstack(pairs),[cv.IMWRITE_JPEG_QUALITY,94])[1].tofile(base/'pairs.jpg')

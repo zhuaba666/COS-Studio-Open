@@ -17,14 +17,14 @@ partial class Studio{
  }
  async void Lounge(){
   if(pending!=null)return;
-  if(Python()==null||Blender()==null||root.StartsWith("C:",StringComparison.OrdinalIgnoreCase)){MessageBox.Show("请检查 Python、Blender 和非 C 盘工程目录。");return;}
+  if(Python()==null||Blender()==null){MessageBox.Show("请检查 Python 和 Blender。");return;}
   var picker=new Microsoft.Win32.OpenFileDialog{Title="选择 Stanford Lounge 数据集，复测第 1941–1965 帧",Filter="Stanford Lounge|lounge_trajectory.log"};
   if(picker.ShowDialog()!=true)return;
   var src=Path.GetDirectoryName(picker.FileName);
   if(!Directory.Exists(Path.Combine(src,"color"))||!Directory.Exists(Path.Combine(src,"depth"))){MessageBox.Show("缺少 color 或 depth 目录。");return;}
   Busy(true);Output();log.Clear();pending=new CancellationTokenSource();var token=pending.Token;
   try{
-   latest=Directory.CreateDirectory(Path.Combine(root,"Lounge-"+Guid.NewGuid().ToString("N"))).FullName;
+   latest=NewVideoProject(root,"Lounge-");
    string dir=Path.Combine(latest,"Shot");
    File.Copy("rgbd_fit.py",Path.Combine(latest,"rgbd_fit.py"));
    Step(latest,"读取实拍序列与相机记录，留出首中尾三帧");
@@ -36,7 +36,9 @@ partial class Studio{
    await Task.Run(()=>RunCheck(dir,Python(),"-B rgbd_check.py .","metrics",token));
    log.AppendText(File.ReadAllText(Path.Combine(dir,"metrics.json"))+"\n");
    token.ThrowIfCancellationRequested();
+   var candidate=new VideoCandidate(dir);
    if(!Inspect(dir)){Step(latest,"未确认对齐，保留测试帧");return;}
+   token.ThrowIfCancellationRequested();candidate.Check();
    await Task.Run(()=>RunCheck(dir,Python(),"-B rgbd_check.py . --approve","gate",token));
    Step(latest,"正在渲染 25 帧");
    await Task.Run(()=>RunCheck(dir,Blender(),"--background --factory-startup --disable-autoexec Camera.blend --python-exit-code 7 --python motion.py","sequence",token));
